@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0910" />
+<!-- The page styles itself inline; its only script is the cached first-party file. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>Offline — Campus SOS</title>
+<style>
+  :root { --ink:#0b0910; --cream:#f7f2e7; --lime:#d8ff3e; --pink:#ff4d8d; --cyan:#7ce7ff; --muted:rgba(247,242,231,.66); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    background:var(--ink); color:var(--cream);
+    font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  main { width:100%; max-width:520px; }
+  .kicker { margin:0 0 10px; font-family:ui-monospace,"JetBrains Mono",monospace; font-size:11px;
+            letter-spacing:.16em; text-transform:uppercase; color:var(--pink); }
+  h1 { margin:0 0 12px; font-size:clamp(28px,6vw,40px); line-height:1.02; letter-spacing:-.02em; }
+  p { margin:0 0 18px; color:var(--muted); font-size:15px; line-height:1.55; }
+  .calls { display:grid; gap:10px; margin:0 0 18px; }
+  a.call {
+    display:flex; align-items:center; gap:14px; padding:16px 18px; text-decoration:none;
+    background:var(--lime); color:var(--ink); border:2px solid var(--ink); border-radius:16px;
+    box-shadow:4px 4px 0 var(--pink);
+  }
+  a.call strong { font-size:26px; line-height:1; }
+  a.call span { font-size:13px; font-weight:600; }
+  a.call--alt { background:var(--cyan); box-shadow:4px 4px 0 rgba(255,77,141,.55); }
+  button {
+    width:100%; padding:14px 16px; margin-bottom:12px; cursor:pointer;
+    background:transparent; color:var(--cream); border:2px solid var(--cream); border-radius:12px;
+    font:inherit; font-weight:700;
+  }
+  .fine { font-size:12.5px; color:var(--muted); margin:0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Campus SOS — saved copy</p>
+  <h1>You're offline.</h1>
+  <p>
+    This device has no network right now. The saved Campus SOS copy usually opens by itself —
+    if you're seeing this page, the saved copy is missing or still downloading.
+  </p>
+
+  <div class="calls">
+    <a class="call" href="tel:112">
+      <strong>112</strong>
+      <span>Police · Fire · Ambulance · Rescue<br />All emergencies, 24×7, free</span>
+    </a>
+    <a class="call call--alt" href="tel:108">
+      <strong>108</strong>
+      <span>Ambulance<br />Free to dial from any phone</span>
+    </a>
+  </div>
+
+  <button type="button" id="retry">Try again</button>
+  <p class="fine">
+    Phone calls do not need data — these numbers connect even with no signal for the internet.
+    Campus SOS does not send or dispatch responders.
+  </p>
+</main>
+<script src="offline.js"></script>
+</body>
+</html>

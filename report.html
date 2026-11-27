@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- First-party scripts only. Fonts are the single remote style dependency (its CSS
+     is generated per browser, so no stable SRI hash exists). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
+<title>Report a hazard or wrong detail — Campus SOS</title>
+<meta name="description" content="Privately prepare a report about a wrong emergency number, unsafe lighting, a blocked gate or another campus data problem. No account and no public feed." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="lib/a11y.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b0910" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body class="report-page">
+<p class="sr-only" id="a11yStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand__mark" aria-hidden="true">🚨</span>
+    <span class="brand__word">CAMPUS<em>SOS</em></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="index.html#dashboard">Dashboard</a>
+    <a href="index.html#contacts">Campus desk</a>
+    <a href="support.html">Student support</a>
+    <a href="report.html" aria-current="page">Report an issue</a>
+    <a href="options.html" title="I cannot speak safely — contact options">Contact options</a>
+  </nav>
+  <div class="topbar__meta">
+    <div id="a11ySlot"></div>
+  </div>
+</header>
+
+<main>
+  <section class="section report" aria-labelledby="reportTitle">
+    <p class="kicker">Data issue · private by default</p>
+    <h1 id="reportTitle">Report a hazard<br />or a <span>wrong detail.</span></h1>
+    <p class="report__lead">
+      Campus SOS has no backend, no accounts and no public incident feed. This page prepares a message on your device.
+      Nothing is uploaded, stored or published — you decide whether to copy it or open it in your own email app.
+    </p>
+
+    <div class="report__urgent">
+      <div>
+        <strong>This form is not for emergencies.</strong>
+        <p>
+          If anyone is in danger, hurt or needs an ambulance, call now. A report sent later cannot dispatch help, and
+          Campus SOS does not contact or dispatch responders.
+        </p>
+      </div>
+      <a class="report__call" href="tel:112" aria-label="Call emergency services at 112">Call 112</a>
+    </div>
+
+    <form class="report__form" id="reportForm" novalidate>
+      <div class="report__grid">
+        <label class="report__field">Campus <span class="report__opt">(optional)</span>
+          <select id="reportCampus"></select>
+        </label>
+        <label class="report__field">Category <span class="report__opt">(optional)</span>
+          <select id="reportCategory"></select>
+        </label>
+      </div>
+      <p class="report__hint" id="reportRecipientHint"></p>
+
+      <label class="report__field" for="reportDetails">What is wrong?</label>
+      <textarea id="reportDetails" rows="5" maxlength="900" aria-describedby="reportDetailsHint" placeholder="A short factual description: which number, gate, light, lift or service is wrong, and what you observed."></textarea>
+      <p class="report__hint" id="reportDetailsHint">
+        Leave out names, phone numbers, medical details and anything you would not want in an email. There is no name field.
+      </p>
+
+      <label class="report__field" for="reportSource">Source or page <span class="report__opt">(optional)</span></label>
+      <input id="reportSource" type="text" maxlength="300" autocomplete="off" aria-describedby="reportSourceHint" placeholder="Where you saw the wrong detail — a URL, sign or official notice" />
+      <p class="report__hint" id="reportSourceHint">The generated report saves this as its source field, next to an automatic timestamp.</p>
+
+      <fieldset class="report__loc">
+        <legend>Location</legend>
+        <label class="report__check" for="reportIncludeLocation">
+          <input type="checkbox" id="reportIncludeLocation" aria-describedby="reportLocNote" />
+          Include my current location
+        </label>
+        <p class="report__hint" id="reportLocNote">
+          Off by default. Ticking this only reveals a button; nothing is requested until you press it. One position is
+          kept in memory and discarded when you leave. It is never saved by Campus SOS.
+        </p>
+        <div id="reportLocBox" hidden>
+          <button class="btn btn--ink" type="button" id="reportLocate">Get my location</button>
+          <p class="report__status" id="reportLocStatus" role="status" aria-live="polite"></p>
+        </div>
+      </fieldset>
+
+      <div class="report__actions">
+        <button class="btn btn--pink" type="submit" id="reportGenerate">Create report</button>
+        <button class="btn btn--ghost" type="button" id="reportReset">Clear</button>
+      </div>
+      <p class="report__privacy">
+        No account, no server, no feed. This page keeps the draft only while it is open; Campus SOS stores no report
+        content. For immediate danger, call <a href="tel:112">112</a>.
+      </p>
+    </form>
+
+    <section class="report__out" id="reportOut" aria-labelledby="reportOutTitle" tabindex="-1" hidden>
+      <h2 id="reportOutTitle">Your report</h2>
+      <p class="report__recipient" id="reportRecipient"></p>
+      <label class="sr-only" for="reportText">Generated report text</label>
+      <textarea class="report__text" id="reportText" rows="14" readonly></textarea>
+      <div class="report__actions">
+        <a class="report__send" id="reportSend" hidden>Open in email app</a>
+        <button class="btn" type="button" id="reportCopy">Copy report</button>
+      </div>
+      <p class="report__hint" id="reportSendNote"></p>
+    </section>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">CAMPUS<span>SOS</span></div>
+  <p class="footer__text">
+    Campus SOS does not contact or dispatch responders, and does not publish reports.
+    Found a wrong number or unsafe place? <a href="report.html">Report a data issue</a>.
+    In a life-threatening emergency, dial <a href="tel:112">112</a> first.
+  </p>
+</footer>
+
+<script src="data/colleges.js"></script>
+<script src="data/universities.js"></script>
+<script src="lib/campus-profile.js"></script>
+<script src="report.js"></script>
+</body>
+</html>

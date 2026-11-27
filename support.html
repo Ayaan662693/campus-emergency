@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- First-party scripts only; the font stylesheet is the one remote style resource. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
+<title>Mental health &amp; student support — Campus SOS</title>
+<meta name="description" content="Find urgent mental-health help, ongoing care and practical student support with Campus SOS." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="lib/a11y.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b0910" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body class="support-page">
+<p class="sr-only" id="a11yStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">🚨</span><span class="brand__word">CAMPUS<em>SOS</em></span></a><div id="a11ySlot"></div></header>
+<main>  <section class="section support" id="student-support" aria-labelledby="supportTitle">
+    <p class="kicker">Support · at your pace</p><h1 id="supportTitle">Mental health<br>and <span>student support.</span></h1>
+    <p><a href="options.html">I cannot speak safely · view options</a></p>
+    <p>Choose the kind of help you need. You do not need to describe your situation here.</p>
+    <label class="support__select" for="supportSelect">Your campus</label><select id="supportSelect"></select>
+    <p id="supportCampus" aria-live="polite"></p>
+    <div class="support__paths" id="supportPaths"></div>
+    <p class="support__note">Campus SOS does not provide counselling or dispatch responders. This section has no forms and stores no personal stories. Source checks confirm published details, not that a call will connect. Saved details remain available offline; source websites need a connection.</p>
+  </section></main><footer class="footer"><div class="footer__brand">CAMPUS<span>SOS</span></div><p>Campus SOS does not contact or dispatch responders. In immediate danger, <a href="tel:112">call 112</a>.</p></footer>
+<script src="data/colleges.js"></script><script src="data/universities.js"></script><script src="lib/campus-profile.js"></script><script src="support.js"></script>
+</body></html>

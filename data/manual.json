@@ -1,0 +1,16 @@
+{
+  "_comment": "Hand-checked campus pins. These override the geocoder when its best match landed on the wrong campus. 'source' notes where the coordinate came from.",
+  "iitd": { "lat": 28.5455, "lng": 77.1902, "source": "OSM: IIT Delhi main campus" },
+  "amu": { "lat": 27.9134, "lng": 78.0788, "source": "AMU Aligarh main campus" },
+  "ggsipu": { "lat": 28.5949, "lng": 77.0214, "source": "GGSIPU Dwarka campus (not the Kashmere Gate city office)" },
+  "vjti": { "lat": 19.0222, "lng": 72.8562, "source": "OSM: VJTI Matunga" },
+  "bits-hyderabad": { "lat": 17.5455, "lng": 78.5705, "source": "OSM: BITS Pilani Hyderabad campus (BPHC)" },
+  "iitgn": { "lat": 23.2117, "lng": 72.6887, "source": "IIT Gandhinagar Palaj campus" },
+  "mnit-jaipur": { "lat": 26.8618, "lng": 75.8099, "source": "OSM: MNIT Jaipur" },
+  "patna-u": { "lat": 25.6207, "lng": 85.1714, "source": "Patna University, Ashok Rajpath (not Amity Patna)" },
+  "nit-patna": { "lat": 25.6198, "lng": 85.172, "source": "NIT Patna main campus, Ashok Rajpath (not the Bihta satellite campus)" },
+  "davv": { "lat": 22.6893, "lng": 75.8705, "source": "OSM: Devi Ahilya University, Indore" },
+  "bit-mesra": { "lat": 23.4176, "lng": 85.4394, "source": "OSM: BIT Mesra" },
+  "iit-ism": { "lat": 23.8149, "lng": 86.4426, "source": "OSM: IIT (ISM) Dhanbad" },
+  "hnbgu": { "lat": 30.2245, "lng": 78.8029, "source": "OSM: HNB Garhwal University, Srinagar" }
+}

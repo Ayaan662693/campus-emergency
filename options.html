@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"><title>Options — Campus SOS</title><link rel="stylesheet" href="styles.css"></head>
+<body class="quiet-page">
+<header class="quiet-header"><a href="index.html" id="quietBrand">Campus SOS</a><a href="index.html" id="quickExit">Quick exit</a></header>
+<main class="quiet-main">
+<h1>Contact options</h1>
+<p id="quietOffline" class="quiet-note" role="status"></p><button type="button" id="quietUpdate" hidden>Apply update and clear these details</button>
+<p>Choose what is safe for you. This page does not alert police or send your details to a server.</p>
+<p class="quiet-note">Quick exit returns to the main screen and clears the details on this page. A pending browser permission prompt or share sheet may need to be dismissed separately. It does not erase device or browser history, clipboard contents, downloads, calls or messages. These may remain visible.</p>
+<section aria-labelledby="contactTitle"><h2 id="contactTitle">Contact</h2>
+<a class="quiet-button" href="tel:112">Call 112</a><p>Opens your phone’s calling function. A call is not silent and may appear in call history.</p>
+<a href="https://112.gov.in/" rel="noreferrer">Official 112 India information</a><p>Opens the official website; this does not request assistance. Internet access is needed.</p></section>
+<section aria-labelledby="detailsTitle"><h2 id="detailsTitle">Details to use</h2>
+<label for="quietLandmark">Landmark or address (optional)</label><input id="quietLandmark" type="text" maxlength="300" autocomplete="off" spellcheck="false" placeholder="Building, floor, gate or nearby place">
+<p>Kept only on this page until you leave. No location is requested automatically.</p>
+<button type="button" id="quietLocate">Use device location</button><p>Asks your browser for permission to get one location estimate. Campus SOS keeps it in memory only; the device’s location service may use its own network provider.</p>
+<p id="quietLocation">No device location added. You can use a landmark instead.</p>
+<div class="quiet-actions"><button type="button" id="quietCopyMessage">Copy emergency message</button><button type="button" id="quietCopyCoords" disabled>Copy coordinates</button><button type="button" id="quietShare" disabled>Share location</button></div>
+<p>Copy places text on your clipboard; you must paste and send it yourself. Share opens your device’s share sheet so you can choose an app and recipient. Nothing is sent by this page. Clipboard or sharing apps may retain the text.</p>
+<p id="quietStatus" role="status" aria-live="polite"></p>
+<div id="quietFallback" hidden><label for="quietCopyText">Select and copy this text manually</label><textarea id="quietCopyText" readonly rows="5"></textarea><button type="button" id="quietHideCopy">Close text</button></div>
+</section>
+<section aria-labelledby="channelsTitle"><h2 id="channelsTitle">Other ways to contact 112</h2>
+<p>Availability and setup vary by state and device. These are actions in other services, not buttons that send alerts from Campus SOS. Calls, sounds, notifications or replies may follow.</p>
+<ul>
+<li><strong>SMS:</strong> In your phone’s messaging app, address a message to 112. Paste the copied message, check the location, and send it yourself. Sending does not confirm receipt or a response.</li>
+<li><strong>112 India app:</strong> Follow the official website’s download links. In the installed app, follow its setup and permission instructions before using its emergency function. The official app can transmit location and personal details to the control room and emergency contacts, and may initiate a call. It is not guaranteed silent.</li>
+<li><strong>Web:</strong> Use the official 112 website to find your state’s ERSS portal. Where available, choose its request-help option and submit there. Merely opening the page sends no request.</li>
+<li><strong>Email:</strong> Find the emergency response centre’s email on your state’s official ERSS page. Compose and send in your email app; there is no universal email address listed here and no guaranteed response time.</li>
+<li><strong>Phone panic feature:</strong> Official guidance describes pressing the power button three times quickly on supported smartphones, or holding 5 or 9 on supported feature phones. Device setup and behaviour vary; consult your device’s emergency settings when safe. This may place a call or make sounds—do not assume it is silent or test it during a discreet session.</li>
+</ul>
+<p class="quiet-note">Sources checked 17 Nov 2026: <a href="https://www.mha.gov.in/emergency-response-support-system-erss" rel="noreferrer">MHA ERSS channels</a>, <a href="https://www.mha.gov.in/sites/default/files/2023-07/SheRakshaEnglish_27072023.pdf" rel="noreferrer">MHA phone and SMS guidance</a>, <a href="https://www.mha.gov.in/sites/default/files/WomenSafetyDivision_SheRakshaVol1_30052019pdf.pdf" rel="noreferrer">MHA app location information</a>. The national 112 website did not respond during this check; use your state’s official guidance for current availability.</p>
+</section></main>
+<script src="lib/location-core.js"></script><script src="options.js"></script></body></html>

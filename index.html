@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Content-Security-Policy: scripts and styles are first-party or the SRI-pinned
+     Leaflet build. Google Fonts serves its CSS per browser, so it cannot carry a
+     stable SRI hash; the policy restricts it to the two font hosts instead. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src https://fonts.gstatic.com; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://nominatim.openstreetmap.org https://api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
+<title>Campus SOS — Emergency help for every Indian campus</title>
+<meta name="description" content="Pick your university or college, see it live on an accurate map, and reach every campus and national helpline in one tap." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="styles.css" />
+<script src="lib/a11y.js"></script>
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0b0910" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+<p class="sr-only" id="a11yStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="grain" aria-hidden="true"></div>
+<p class="gpstest" id="gpsTestBadge" hidden></p>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb--lime"></span>
+  <span class="orb orb--pink"></span>
+  <span class="orb orb--violet"></span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand__mark" aria-hidden="true">🚨</span>
+    <span class="brand__word">CAMPUS<em>SOS</em></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#contacts">Campus desk</a>
+    <a href="#nearby">Nearby</a>
+    <a href="support.html">Student support</a>
+    <a href="report.html">Report an issue</a>
+    <a href="options.html" title="I cannot speak safely — contact options">Contact options</a>
+  </nav>
+  <div class="topbar__meta">
+    <span class="clock" id="clockChip"><span class="dot"></span><span id="clockText">--:--</span> IST</span>
+    <div id="a11ySlot"></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" id="tickerTrack"></div>
+</div>
+
+<!-- Network + cache state. Hidden while everything is online and current. -->
+<div class="netbar" id="netBar" role="status" aria-live="polite" hidden>
+  <span class="netbar__dot" aria-hidden="true"></span>
+  <span class="netbar__text" id="netBarText"></span>
+  <button class="netbar__btn" type="button" id="refreshLiveBtn" hidden>Refresh live data</button>
+  <button class="netbar__btn netbar__btn--ghost" type="button" id="swUpdateBtn" hidden>Reload to update</button>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <p class="sticker sticker--lime">INDIA · <span id="campusCount">100+</span> CAMPUSES · <span id="stateCount">28</span> STATES &amp; UTs</p>
+    <h1>Emergencies don't wait.<br /><span class="squiggle">Neither should you.</span></h1>
+    <p class="hero__sub">
+      Pick your university, watch it live on a real map, and reach every helpline that actually picks up —
+      campus desk, hospitals next door, national numbers. One tap. No menus.
+    </p>
+
+    <div class="qdial" id="heroDial" role="group" aria-label="Quick dial">
+      <a class="qdial__btn qdial__btn--lime qdial__btn--primary" href="tel:112" aria-label="Call emergency services at 112">
+        <span class="qdial__flag"><span class="dot" aria-hidden="true"></span>Immediate danger</span>
+        <span class="qdial__num">112</span>
+        <span class="qdial__label">Police · Fire · Ambulance · Rescue</span>
+      </a>
+      <a class="qdial__btn qdial__btn--pink" href="tel:108" aria-label="Call ambulance at 108">
+        <span class="qdial__num">108</span>
+        <span class="qdial__label">Ambulance</span>
+      </a>
+      <a class="qdial__btn qdial__btn--violet" href="tel:1091" aria-label="Call the women's helpline at 1091">
+        <span class="qdial__num">1091</span>
+        <span class="qdial__label">Women's helpline</span>
+      </a>
+      <a class="qdial__btn qdial__btn--cyan" href="tel:1930" aria-label="Call the cyber fraud helpline at 1930">
+        <span class="qdial__num">1930</span>
+        <span class="qdial__label">Cyber fraud</span>
+      </a>
+    </div>
+    <p class="sos-note" role="note">
+      <span aria-hidden="true">⚠️</span>
+      <span>For immediate danger, call 112. Campus SOS provides supporting campus information.</span>
+    </p>
+    <button class="helpnow" type="button" id="helpNow" aria-haspopup="dialog">
+      <span class="helpnow__icon" aria-hidden="true">🧭</span>
+      <span class="helpnow__body">
+        <strong>I need help now</strong>
+        <em>Not sure who to call? Answer one question.</em>
+      </span>
+      <span class="helpnow__arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="hero__fine">All numbers are toll-free or free to dial · Works on any phone, even without data</p>
+  </section>
+
+
+  <section class="section" id="dashboard">
+    <div class="section__head">
+      <p class="kicker">01 — the dashboard</p>
+      <h2>Pick your campus.</h2>
+      <p class="section__sub">Search it, filter by state, or jump straight to the map. Your pick is saved on this device.</p>
+    </div>
+
+    <div class="controls">
+      <label class="field field--grow">
+        <span class="field__label">Search campus</span>
+        <input id="collegeSearch" type="search" placeholder="Try “IIT”, “Delhi”, “BHU”…" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span class="field__label">State / UT</span>
+        <select id="stateSelect"></select>
+      </label>
+      <label class="field field--grow">
+        <span class="field__label">University or college</span>
+        <select id="collegeSelect"></select>
+      </label>
+    </div>
+
+    <div class="dash">
+      <div class="dash__side">
+        <article class="panel panel--cream campus" id="campusCard"></article>
+
+        <section class="panel panel--cream locpanel" aria-labelledby="locPanelTitle">
+          <div class="locpanel__head">
+            <h3 class="mini__title" id="locPanelTitle">Emergency location</h3>
+            <span class="locpanel__privacy"><span aria-hidden="true">🔒</span> On-device only</span>
+          </div>
+          <p class="locpanel__why">
+            We ask for GPS only when you tap <strong>Get my location</strong>, so you can share a precise position.
+            It stays in this browser tab — never uploaded, never saved.
+          </p>
+          <div class="mini__row">
+            <button class="btn btn--ink" id="locateBtn" type="button" aria-describedby="locPrivacyNote">📍 Get my location</button>
+            <button class="btn btn--ghost" id="fallbackBtn" type="button">Use campus pin</button>
+          </div>
+          <p class="locpanel__status" id="geoStatus" role="status" aria-live="polite">Showing the campus pin. Tap “Get my location” for an exact GPS fix.</p>
+          <div class="locpanel__result" id="locDetails" hidden></div>
+          <div class="locpanel__landmark">
+            <label class="locfield" for="landmarkInput">
+              <span class="locfield__label">Landmark (optional)</span>
+              <input id="landmarkInput" type="text" maxlength="80" placeholder="Main gate, hostel block, security post" autocomplete="off" />
+            </label>
+            <div class="locchips" id="landmarkChips" hidden></div>
+          </div>
+          <div class="locpanel__toolbar">
+            <button class="locbtn" id="copyLocBtn" type="button">Copy location</button>
+            <button class="locbtn" id="shareBtn" type="button">Share location</button>
+            <button class="locbtn locbtn--wide" id="copyMsgBtn" type="button">Copy emergency message</button>
+          </div>
+          <!-- Used when the Clipboard API and execCommand both fail: the text is
+               shown selected so it can still be copied by hand. -->
+          <div class="copyfallback" id="copyFallback" hidden>
+            <label class="copyfallback__label" for="copyFallbackText">Copy this text by hand</label>
+            <textarea class="copyfallback__text" id="copyFallbackText" readonly rows="3"></textarea>
+            <button class="locbtn" type="button" id="copyFallbackClose">Close</button>
+          </div>
+          <p class="locpanel__fine" id="locPrivacyNote">
+            Copying or sharing does not alert police, campus security or any other authority.
+            Call <a href="tel:112">112</a> when you need responders.
+          </p>
+        </section>
+      </div>
+
+      <div class="dash__map">
+        <div class="mapcard">
+          <div class="mapcard__top">
+            <span class="livepill"><span class="dot" aria-hidden="true"></span>LIVE MAP</span>
+            <div class="mapchips">
+              <span class="chip chip--ghost" id="weatherChip">—</span>
+              <span class="chip chip--ghost" id="nearCountChip">Nearby —</span>
+            </div>
+          </div>
+          <div id="map" role="region" aria-label="Live campus map"></div>
+          <div class="mapcard__bottom">
+            <div class="filters filters--infra" id="infraFilters" role="group" aria-label="Campus infrastructure layers" hidden></div>
+            <div class="filters" id="typeFilters" role="group" aria-label="Filter nearby emergency services"></div>
+            <span class="mapcard__hint">Pinch / scroll to zoom · tap a pin for details</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="section__head">
+      <p class="kicker">02 — who to call</p>
+      <h2>Campus emergency desk.</h2>
+      <p class="section__sub">Campus landlines change every semester, so the desk below routes you to the service that handles it — instantly, and free.</p>
+    </div>
+
+    <h3 class="subhead">Campus emergency desk · <span id="deskCampus">—</span></h3>
+    <div class="desk" id="deskGrid"></div>
+
+    <p class="datastamp" id="dataStamp" hidden></p>
+    <p class="note">
+      ⚠️ Campus-specific landlines and internal extensions vary by university and are updated by campus admins each term.
+      Availability varies by provider. For internal extensions, use the official
+      directory link on the campus card.
+    </p>
+  </section>
+
+
+
+  <section class="section" id="nearby">
+    <div class="section__head">
+      <p class="kicker">03 — around campus</p>
+      <h2>What's right outside the gate.</h2>
+      <p class="section__sub">Hospitals, police stations, pharmacies and fire stations within 3 km — pulled live from OpenStreetMap.</p>
+    </div>
+    <div class="nearby__bar">
+      <p class="nearby__status" id="nearbyStatus" role="status">Checking live map data…</p>
+      <button class="nearby__retry" type="button" id="nearbyRetry">Retry live search</button>
+    </div>
+    <div class="nearby" id="nearbyList" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__brand">CAMPUS<span>SOS</span></div>
+  <p class="footer__text">
+    Built for students, by students. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors ·
+    Live weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
+    Not an official government or university service, and Campus SOS does not contact or dispatch responders itself.
+    Found a wrong number or unsafe place? <a href="report.html">Report a data issue</a>.
+    In a life-threatening emergency, dial <a href="tel:112">112</a> first.
+  </p>
+</footer>
+
+<!-- Mobile-only emergency bar: direct tel: link, no form, no confirmation step. -->
+<aside class="sosbar" id="sosbar" aria-label="Emergency actions" data-minimized="false">
+  <a class="sosbar__call" href="tel:112" aria-label="Call emergency services at 112">
+    <span class="sosbar__num" aria-hidden="true">112</span>
+    <span class="sosbar__calltext">
+      <strong>Call emergency</strong>
+      <em>Police · Fire · Ambulance · Rescue</em>
+    </span>
+  </a>
+  <button class="sosbar__share" type="button" id="sosShare" aria-label="Share my current location">
+    <span aria-hidden="true">📍</span>
+    <span aria-hidden="true">Share</span>
+  </button>
+  <button class="sosbar__min" type="button" id="sosMin" aria-label="Minimize emergency bar" aria-controls="sosbar" aria-expanded="true">
+    <span aria-hidden="true">⌄</span>
+  </button>
+</aside>
+
+<div class="sos-mini" id="sosMini" data-open="false">
+  <a href="tel:112" aria-label="Call emergency services at 112"><span aria-hidden="true">🚨</span> 112</a>
+  <button type="button" id="sosExpand" aria-label="Show emergency actions bar" aria-controls="sosbar" aria-expanded="false">
+    <span aria-hidden="true">⌃</span>
+  </button>
+</div>
+
+<a class="sos-desktop" id="sosDesktop" href="tel:112" aria-label="Call emergency services at 112">
+  <span class="sos-desktop__dot" aria-hidden="true"></span>
+  <span>Call 112</span>
+</a>
+
+<!-- "I need help now" decision flow: two steps, no form, no confirmation before dialling. -->
+<div class="sosflow" id="sosflow" role="dialog" aria-modal="true" aria-labelledby="sosflowTitle" aria-describedby="sosflowLead" tabindex="-1" hidden>
+  <div class="sosflow__scrim" data-close></div>
+  <div class="sosflow__sheet">
+    <div class="sosflow__head">
+      <div>
+        <p class="sosflow__kicker">Emergency help</p>
+        <h2 class="sosflow__title" id="sosflowTitle">I need help now</h2>
+      </div>
+      <button class="sosflow__close" type="button" id="sosflowClose" aria-label="Close emergency help">
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+    <div class="sosflow__body">
+      <div class="sosflow__list" id="sosflowList">
+        <p class="sosflow__lead" id="sosflowLead">Pick what is happening. You will get one number to call.</p>
+        <div class="sosflow__grid" id="sosflowGrid" role="group" aria-label="What is happening?"></div>
+      </div>
+      <div class="sosflow__detail" id="sosflowDetail" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/colleges.js"></script>
+<script src="data/universities.js"></script>
+<script src="lib/location-core.js"></script>
+<script src="lib/nearby-core.js"></script>
+<script src="lib/campus-profile.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

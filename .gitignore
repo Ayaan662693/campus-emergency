@@ -1,0 +1,10 @@
+# Freebuff Desktop project marker (see .freebuff/.gitignore)
+.freebuff/
+
+# Resumable caches written by the data scripts. Regenerated on demand;
+# the committed outputs are data/colleges.js and data/universities.js.
+data/.geocode-cache.json
+data/.universities-cache.json
+
+# OS cruft
+.DS_Store
