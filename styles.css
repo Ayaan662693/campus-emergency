@@ -175,8 +175,8 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
   right: 2%;
   bottom: -0.16em;
   height: 0.14em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q 15 0 30 8 T 60 8 T 90 8 T 120 8' fill='none' stroke='%23ff4d8d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
-  background-size: 120px 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 8 Q 15 0 30 8 T 60 8 T 90 8 T 120 8' fill='none' stroke='%23ff4d8d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;
+  background-size: 120px 100%;
 }
 .hero__sub {
   max-width: 60ch;
