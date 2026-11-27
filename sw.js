@@ -12,7 +12,7 @@
  *    activate so a phone never accumulates versions.
  */
 
-const VERSION = "2026-11-18.14";
+const VERSION = "2026-11-18.15";
 const STATIC_CACHE = `campussos-static-${VERSION}`;
 const META_CACHE = "campussos-meta";
 const META_KEY = new URL("./__campus-sos-cache", self.location).href;
