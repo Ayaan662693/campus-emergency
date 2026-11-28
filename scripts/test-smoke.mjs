@@ -445,6 +445,9 @@ try {
   await check(
     "the help-now dialog opens with every category",
     `(() => {
+      const landmark = document.getElementById("landmarkInput");
+      landmark.value = "Library east entrance";
+      landmark.dispatchEvent(new Event("input", { bubbles: true }));
       const trigger = document.getElementById("helpNow");
       trigger.focus();
       trigger.click();
@@ -454,10 +457,13 @@ try {
     })()`
   );
   await check(
-    "choosing a category gives one clear number and a way back",
+    "choosing a category shows the call number, campus and landmark script, and back button",
     `(() => {
       document.querySelector('#sosflowGrid [data-cat="medical"]').click();
-      return !!document.querySelector('#sosflowDetail a[href="tel:108"]') &&
+      const script = document.querySelector(".sosflow__script").textContent;
+      const campus = document.querySelector("#campusCard h2").textContent;
+      return script.includes(campus) && script.includes("Library east entrance") &&
+        !!document.querySelector('#sosflowDetail a[href="tel:108"]') &&
         document.getElementById("sosflowDetail").textContent.includes("ambulance") &&
         !!document.getElementById("sosflowBack");
     })()`

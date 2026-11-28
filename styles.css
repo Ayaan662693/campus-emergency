@@ -1264,6 +1264,12 @@ body.sosflow-open { overflow: hidden; }
 .sosflow__cat { font-family: var(--font-display); font-size: 17px; line-height: 1.15; margin: 6px 0 8px; color: var(--cream); }
 .sosflow__cat:focus { outline: none; }
 .sosflow__hint { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(247, 242, 231, 0.82); }
+.sosflow__script {
+  padding: 12px 14px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+.sosflow__script p { margin: 4px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
 .sosflow__call {
   display: flex;
   align-items: center;

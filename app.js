@@ -1954,6 +1954,14 @@
 
     const showDetail = (cat) => {
       const noDup = cat.primary.num !== "112";
+      const campus = current();
+      const landmark = (state.landmark || "").trim();
+      const locationPrompt = campus
+        ? `My campus is ${campus.name}.`
+        : "My campus is [campus name].";
+      const landmarkPrompt = landmark
+        ? `My location reference is ${landmark}.`
+        : "I am at [building, entrance, or nearby landmark].";
       detail.innerHTML = `
         <button class="sosflow__back" type="button" id="sosflowBack">
           <span aria-hidden="true">←</span> Back
@@ -1965,6 +1973,13 @@
           <span class="sosflow__callnum" aria-hidden="true">${esc(cat.primary.num)}</span>
           <span class="sosflow__calltxt">${esc(cat.primary.text)}</span>
         </a>
+        ${cat.id !== "cyber" ? `
+          <div class="sosflow__script">
+            <strong>What do I say?</strong>
+            <p>I need help. ${esc(locationPrompt)} ${esc(landmarkPrompt)}
+              Here is what happened: [brief description]. My callback number is [your number].</p>
+          </div>
+        ` : ""}
         ${
           cat.alt
             ? `<a class="sosflow__alt" href="${tel(cat.alt.num)}" aria-label="${esc(cat.alt.label)}">${esc(cat.alt.text)}</a>`
