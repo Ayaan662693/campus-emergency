@@ -27,14 +27,14 @@
   ];
 
   const DESK = [
-    { icon: "🛡️", role: "Campus security control room", note: "Gate entry, trespass, brawl, suspicious person.", num: "112" },
-    { icon: "🚑", role: "Health centre / ambulance", note: "Injury, fainting, seizure, panic attack, overdose.", num: "108" },
-    { icon: "🚫", role: "Anti-ragging cell", note: "Ragging, bullying, extortion of juniors.", num: "1800-180-5522" },
-    { icon: "💜", role: "Women's grievance / ICC", note: "Harassment, stalking, unsafe hostels, unsafe transport.", num: "1091" },
-    { icon: "🧯", role: "Fire & lab hazard", note: "Fire, chemical spill, gas leak, electrical short.", num: "101" },
-    { icon: "🫂", role: "Mental health support", note: "Exam stress, depression, self-harm risk.", num: "14416" },
-    { icon: "🚔", role: "Local police station", note: "Theft, assault, eve-teasing, threats.", num: "100" },
-    { icon: "💳", role: "Cyber fraud cell", note: "UPI/OTP fraud, fake internships, sextortion.", num: "1930" },
+    { icon: "🛡️", role: "National emergency services", note: "Gate entry, trespass, brawl, suspicious person.", num: "112" },
+    { icon: "🚑", role: "Ambulance service", note: "Injury, fainting, seizure, panic attack, overdose.", num: "108" },
+    { icon: "🚫", role: "UGC anti-ragging helpline", note: "Ragging, bullying, extortion of juniors.", num: "1800-180-5522" },
+    { icon: "💜", role: "Women's helpline", note: "Harassment, stalking, unsafe hostels, unsafe transport.", num: "1091" },
+    { icon: "🧯", role: "Fire service", note: "Fire, chemical spill, gas leak, electrical short.", num: "101" },
+    { icon: "🫂", role: "Tele-MANAS mental health helpline", note: "Exam stress, depression, self-harm risk.", num: "14416" },
+    { icon: "🚔", role: "Police emergency line", note: "Theft, assault, eve-teasing, threats.", num: "100" },
+    { icon: "💳", role: "Cyber fraud helpline", note: "UPI/OTP fraud, fake internships, sextortion.", num: "1930" },
   ];
 
   /* ------------------------------------------------ emergency instructions */
@@ -501,7 +501,7 @@
         ${profileHtml ? `<a class="btn btn--ghost" href="#campusProfile">Emergency profile ↓</a>` : ""}
       </div>
       <p class="campus__pin"><span aria-hidden="true">📍</span> ${c.lat.toFixed(4)}, ${c.lng.toFixed(4)} · ${pin.note}${pinSource}</p>
-      ${profileHtml || `<p class="campus__noprofile">No campus emergency profile yet — use the official site or call <a href="tel:112">112</a>.</p>`}
+      ${profileHtml || `<p class="campus__noprofile">Campus emergency contacts are unavailable here. Check the campus website for local contacts. For immediate danger, <a href="tel:112">call national emergency services at 112</a>.</p>`}
     `;
     $("#deskCampus").textContent = c.short;
     document.title = `${c.short} emergency helplines — Campus SOS`;
@@ -522,8 +522,8 @@
       (site
         ? `<a class="desk-card desk-card--alt" href="${esc(site)}" target="_blank" rel="noopener">
         <span class="desk-card__icon" aria-hidden="true">🌐</span>
-        <span class="desk-card__role">Official campus directory</span>
-        <span class="desk-card__note">Internal extensions, wardens, registrar, dispensary landlines.</span>
+        <span class="desk-card__role">Official campus website</span>
+        <span class="desk-card__note">Look up campus security, clinic, and other local contacts.</span>
         <span class="desk-card__num">${esc(current().site)} <span class="desk-card__call">OPEN ↗</span></span>
       </a>`
         : "");
