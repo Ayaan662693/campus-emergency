@@ -1,13 +1,13 @@
 /* Campus SOS — acid-pop emergency dashboard */
 :root {
-  --ink: #0b0910;
-  --ink-2: #16121f;
-  --cream: #f7f2e7;
-  --cream-2: #efe7d6;
-  --lime: #d8ff3e;
-  --pink: #ff4d8d;
-  --violet: #9a6bff;
-  --cyan: #4ce2ff;
+  --ink: #14111d;
+  --ink-2: #20192c;
+  --cream: #fff8ef;
+  --cream-2: #f1e9ff;
+  --lime: #e0ff51;
+  --pink: #ff789f;
+  --violet: #c5afff;
+  --cyan: #9ee9f5;
   --orange: #ff8a3d;
   --muted: #6b6478;
   --line: #0b0910;
@@ -124,7 +124,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing:
   display: flex;
   gap: 0;
   width: max-content;
-  animation: marquee 46s linear infinite;
+  animation: none;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -719,7 +719,6 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
 /* ---------- responsive ---------- */
 @media (min-width: 700px) {
   .controls { grid-template-columns: 1.1fr 0.9fr 1.4fr; }
-  .qdial { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1060px; }
   #map { height: 520px; }
 }
 @media (min-width: 980px) {
@@ -757,7 +756,6 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
 
 /* ---------- 112 as the primary emergency action ---------- */
 .qdial__btn--primary {
-  grid-column: span 6;
   position: relative;
   border-width: 3px;
   padding: 15px 20px 14px;
@@ -775,7 +773,6 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
 .qdial__btn--primary > * { position: relative; }
 .qdial__btn--primary .qdial__num { font-size: clamp(46px, 9vw, 64px); line-height: 0.85; }
 .qdial__btn--primary .qdial__label { font-size: 13px; opacity: 0.9; }
-.qdial__btn:not(.qdial__btn--primary) { grid-column: span 2; }
 .qdial__flag {
   display: inline-flex;
   align-items: center;
@@ -966,8 +963,6 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
 }
 
 @media (min-width: 700px) {
-  .qdial__btn--primary { grid-column: span 3; }
-  .qdial__btn:not(.qdial__btn--primary) { grid-column: span 1; }
   .sos-desktop { display: inline-flex; }
   .footer { padding-bottom: 80px; }
 }
@@ -998,6 +993,78 @@ main > section, .footer { max-width: 1280px; margin: 0 auto; padding-inline: cla
 .helpnow__body strong { font-family: var(--font-display); font-weight: 400; font-size: 15px; letter-spacing: -0.01em; }
 .helpnow__body em { font-style: normal; font-size: 11.5px; color: var(--muted); }
 .helpnow__arrow { margin-left: auto; font-size: 16px; font-weight: 700; }
+
+/* ---------- home layout and shared surfaces ---------- */
+.topbar {
+  background: var(--ink);
+  border-bottom: 1px solid var(--violet);
+}
+.nav a { padding-block: 6px; }
+.ticker { display: none; }
+.orb { animation: none; opacity: 0.12; }
+
+.hero { padding-top: clamp(20px, 4vw, 56px); }
+.hero__grid {
+  display: grid;
+  gap: 14px;
+}
+.hero__intro,
+.hero__actions {
+  min-width: 0;
+  padding: clamp(16px, 3.3vw, 44px);
+  border-radius: clamp(20px, 3.3vw, 40px);
+  border: 1px solid rgba(197, 175, 255, 0.65);
+}
+.hero__intro {
+  background: radial-gradient(ellipse at 100% 0%, #36284a, var(--ink-2) 70%);
+}
+.hero h1 {
+  max-width: 100%;
+  font-size: clamp(28px, 6vw, 78px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.hero__sub { margin: 20px 0 12px; }
+.hero__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--lime);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.hero__actions { background: var(--cream-2); color: var(--ink); }
+.hero__actions h2 { margin: 0 0 14px; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.1; }
+.hero__actions .qdial__btn--primary { background: var(--pink); box-shadow: 4px 4px 0 var(--ink); }
+.hero__actions .qdial__btn--primary::before { display: none; }
+.hero__actions .helpnow { margin-top: 12px; box-shadow: none; border-radius: 16px; }
+.hero__actions .helpnow:hover { box-shadow: 4px 4px 0 var(--ink); }
+.hero__actions .hero__fine { color: var(--ink); }
+.hero .qdial {
+  margin-top: 14px;
+  max-width: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hero .qdial__btn:not(.qdial__btn--primary) { padding: 10px clamp(7px, 2.2vw, 22px); box-shadow: none; }
+.hero .qdial__btn:not(.qdial__btn--primary) .qdial__label {
+  font-size: max(0.72em, 11px);
+  letter-spacing: 0;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.hero__coverage { margin: 14px 2px 0; font-size: 0.875em; }
+.section__head h2, .support h1, .report h1 { line-height: 1.08; letter-spacing: -0.035em; }
+.section__head { border-left: 3px solid var(--violet); padding-left: clamp(12px, 2vw, 24px); }
+.mapcard, .sosflow__sheet { border-color: var(--violet); }
+.sosflow__script { background: var(--ink-2); border-color: var(--violet); }
+.support__path, .report__form, .report__out { box-shadow: 4px 4px 0 var(--violet); }
+html.a11y-calm .hero__actions .qdial__btn--primary { box-shadow: none; }
+html.a11y-contrast .hero__intro { background: var(--ink); }
+@media (min-width: 840px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); }
+}
 
 /* ---------- emergency location panel ---------- */
 /* Development-only GPS test badge: deliberately looks like a test harness, not a
@@ -1868,7 +1935,7 @@ html.a11y-large :is(p, li, dt, dd, label, button, input, select, textarea, summa
   .hl__desc, .near__type, .locfield__label, .a11y__optDesc, .a11y__optState, .a11y__note) {
   font-size: max(0.95rem, 1em);
 }
-html.a11y-large .hero h1 { font-size: clamp(44px, 9vw, 100px); }
+html.a11y-large .hero h1 { font-size: clamp(35px, 7vw, 85px); }
 html.a11y-large .section h2 { font-size: clamp(32px, 5vw, 52px); }
 html.a11y-large .campus h2 { font-size: 2rem; }
 html.a11y-large .support h1 { font-size: clamp(3rem, 7vw, 5.5rem); }
