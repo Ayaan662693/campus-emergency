@@ -61,31 +61,19 @@
 
 <main id="top">
   <section class="hero">
-    <div class="hero__grid">
-      <div class="hero__intro">
-        <h1>Emergencies don't wait.<br /><span class="squiggle">Neither should you.</span></h1>
-        <p class="hero__sub">Find emergency contacts, share your location, and see what help is near your campus.</p>
-        <a class="hero__jump" href="#dashboard">Find my campus <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero__actions" role="group" aria-labelledby="heroHelpHeading">
-        <h2 id="heroHelpHeading">Get help now</h2>
-        <a id="heroDial" class="qdial__btn qdial__btn--lime qdial__btn--primary" href="tel:112" aria-label="Call emergency services at 112">
-          <span class="qdial__flag"><span class="dot" aria-hidden="true"></span>Immediate danger</span>
-          <span class="qdial__num">112</span>
-          <span class="qdial__label">Police · Fire · Ambulance · Rescue</span>
-        </a>
-        <button class="helpnow" type="button" id="helpNow" aria-haspopup="dialog">
-          <span class="helpnow__icon" aria-hidden="true">🧭</span>
-          <span class="helpnow__body">
-            <strong>I need help now</strong>
-            <em>Not sure who to call? Answer one question.</em>
-          </span>
-          <span class="helpnow__arrow" aria-hidden="true">→</span>
-        </button>
-        <p class="hero__fine">Campus SOS provides campus information. Emergency services answer 112.</p>
-      </div>
-    </div>
-    <div class="qdial" role="group" aria-label="More emergency numbers">
+    <p class="sticker sticker--lime">INDIA · <span id="campusCount">100+</span> CAMPUSES · <span id="stateCount">28</span> STATES &amp; UTs</p>
+    <h1>Emergencies don't wait.<br /><span class="squiggle">Neither should you.</span></h1>
+    <p class="hero__sub">
+      Pick your university, watch it live on a real map, and reach every helpline that actually picks up —
+      campus desk, hospitals next door, national numbers. One tap. No menus.
+    </p>
+
+    <div class="qdial" id="heroDial" role="group" aria-label="Quick dial">
+      <a class="qdial__btn qdial__btn--lime qdial__btn--primary" href="tel:112" aria-label="Call emergency services at 112">
+        <span class="qdial__flag"><span class="dot" aria-hidden="true"></span>Immediate danger</span>
+        <span class="qdial__num">112</span>
+        <span class="qdial__label">Police · Fire · Ambulance · Rescue</span>
+      </a>
       <a class="qdial__btn qdial__btn--pink" href="tel:108" aria-label="Call ambulance at 108">
         <span class="qdial__num">108</span>
         <span class="qdial__label">Ambulance</span>
@@ -99,13 +87,25 @@
         <span class="qdial__label">Cyber fraud</span>
       </a>
     </div>
-    <p class="hero__coverage"><span id="campusCount">100+</span> campuses across <span id="stateCount">28</span> states and UTs in India</p>
+    <p class="sos-note" role="note">
+      <span aria-hidden="true">⚠️</span>
+      <span>For immediate danger, call 112. Campus SOS provides supporting campus information.</span>
+    </p>
+    <button class="helpnow" type="button" id="helpNow" aria-haspopup="dialog">
+      <span class="helpnow__icon" aria-hidden="true">🧭</span>
+      <span class="helpnow__body">
+        <strong>I need help now</strong>
+        <em>Not sure who to call? Answer one question.</em>
+      </span>
+      <span class="helpnow__arrow" aria-hidden="true">→</span>
+    </button>
+    <p class="hero__fine">All numbers are toll-free or free to dial · Works on any phone, even without data</p>
   </section>
 
 
   <section class="section" id="dashboard">
     <div class="section__head">
-      <p class="kicker">Campus finder</p>
+      <p class="kicker">01 — the dashboard</p>
       <h2>Pick your campus.</h2>
       <p class="section__sub">Search it, filter by state, or jump straight to the map. Your pick is saved on this device.</p>
     </div>
@@ -192,7 +192,7 @@
 
   <section class="section" id="contacts">
     <div class="section__head">
-      <p class="kicker">Contacts</p>
+      <p class="kicker">02 — who to call</p>
       <h2>Campus emergency desk.</h2>
       <p class="section__sub">Campus landlines change every semester, so the desk below routes you to the service that handles it — instantly, and free.</p>
     </div>
@@ -212,7 +212,7 @@
 
   <section class="section" id="nearby">
     <div class="section__head">
-      <p class="kicker">Nearby services</p>
+      <p class="kicker">03 — around campus</p>
       <h2>What's right outside the gate.</h2>
       <p class="section__sub">Hospitals, police stations, pharmacies and fire stations within 3 km — pulled live from OpenStreetMap.</p>
     </div>
