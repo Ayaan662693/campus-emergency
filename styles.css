@@ -2121,3 +2121,9 @@ html.a11y-large :is(.report__hint, .report__privacy, .report__status) { font-siz
   html.a11y-contrast :is(.report__hint, .report__privacy, .report__opt) { color: #000 !important; }
   html.a11y-contrast .report__out:focus { outline-color: #ffe600 !important; box-shadow: 0 0 0 3px #000 !important; }
 }
+
+#nearMePanel { max-width: 700px; margin-top: 18px; }
+#nearMePanel h2 { font-size: clamp(20px, 4vw, 28px); line-height: 1.2; }
+#nearMePanel .btn { margin: 6px 4px 6px 0; }
+#nearMeResults { padding-inline-start: 22px; }
+#nearMeResults li + li { margin-top: 8px; }

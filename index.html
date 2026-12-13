@@ -99,6 +99,18 @@
       </span>
       <span class="helpnow__arrow" aria-hidden="true">→</span>
     </button>
+    <div class="sosflow__script" id="nearMePanel">
+      <h2>Find help near me</h2>
+      <p>Find mapped hospitals and police stations within 3 km. Starting a search sends your approximate location to OpenStreetMap lookup services.</p>
+      <p><button class="btn btn--lime" id="nearMeSearch" type="button">Find help near me</button>
+        <a class="btn btn--pink" href="tel:112">Call 112</a></p>
+      <p id="nearMeStatus" role="status"></p>
+      <ul id="nearMeResults" hidden></ul>
+      <p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=hospital%20near%20me" target="_blank" rel="noopener">Search Maps for hospitals</a> ·
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=police%20station%20near%20me" target="_blank" rel="noopener">Search Maps for police stations</a>
+      </p>
+    </div>
     <p class="hero__fine">All numbers are toll-free or free to dial · Works on any phone, even without data</p>
   </section>
 

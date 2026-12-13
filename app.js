@@ -1918,6 +1918,46 @@
     },
   ];
 
+  function initNearMe() {
+    const button = $("#nearMeSearch");
+    const status = $("#nearMeStatus");
+    const results = $("#nearMeResults");
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      results.hidden = true;
+      results.replaceChildren();
+      status.textContent = "Getting your location…";
+      try {
+        const { coords } = await requestPosition();
+        const origin = {
+          lat: Number(coords.latitude.toFixed(3)),
+          lng: Number(coords.longitude.toFixed(3)),
+        };
+        status.textContent = "Looking for hospitals and police stations…";
+        try {
+          const { list } = await fetchNearby(origin, AbortSignal.timeout(NEARBY.deadlineMs));
+          const places = list.filter((place) => place.type === "hospital" || place.type === "police");
+          status.textContent = places.length
+            ? "Results from OpenStreetMap. Distances are approximate and availability is unconfirmed."
+            : "No mapped hospitals or police stations found within 3 km. Try the Maps searches below.";
+          results.innerHTML = places.map((place) => `
+            <li>${esc(place.name)} · ${esc(AMENITY[place.type].label)} · ${esc(km(place.dist))} straight-line
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=${place.lat},${place.lng}" target="_blank" rel="noopener">Directions</a>
+            </li>`).join("");
+          results.hidden = !places.length;
+        } catch {
+          status.textContent = "Nearby results couldn’t load. Try the Maps searches below.";
+        }
+      } catch (error) {
+        status.textContent = error?.code === 1
+          ? "Location permission was denied. You can allow it and try again, or use the Maps searches below."
+          : "Your location couldn’t be found. Try again or use the Maps searches below.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
   function initHelpFlow() {
     const trigger = $("#helpNow");
     const dialog = $("#sosflow");
@@ -2352,6 +2392,7 @@
   }
 
   function init() {
+    initNearMe();
     if (!COLLEGES.length) {
       document.body.insertAdjacentHTML(
         "afterbegin",
