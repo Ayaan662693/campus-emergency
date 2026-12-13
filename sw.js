@@ -12,7 +12,7 @@
  *    activate so a phone never accumulates versions.
  */
 
-const VERSION = "2026-11-18.23";
+const VERSION = "2026-11-18.24";
 const STATIC_CACHE = `campussos-static-${VERSION}`;
 const META_CACHE = "campussos-meta";
 const META_KEY = new URL("./__campus-sos-cache", self.location).href;
@@ -22,6 +22,8 @@ const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./offline.html",
+  "./emergency.html",
+  "./emergency.js",
   "./offline.js",
   "./manifest.webmanifest",
   "./styles.css",

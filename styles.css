@@ -2127,3 +2127,6 @@ html.a11y-large :is(.report__hint, .report__privacy, .report__status) { font-siz
 #nearMePanel .btn { margin: 6px 4px 6px 0; }
 #nearMeResults { padding-inline-start: 22px; }
 #nearMeResults li + li { margin-top: 8px; }
+
+.emergency-message { max-width: 700px; margin-top: 18px; }
+#activateEmergencyOffline[hidden] { display: none; }

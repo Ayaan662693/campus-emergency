@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Offline emergency help — Campus SOS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="lib/location-core.js"></script>
+  <script defer src="emergency.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <a href="./">← Campus SOS</a>
+      <h1>Emergency help</h1>
+      <p><a class="btn btn--pink" href="tel:112">Call 112 · National emergency services</a></p>
+      <p>Calling uses your phone’s emergency calling service.</p>
+      <div class="sosflow__script emergency-message">
+        <label for="emergencyMessage"><strong>What do I say?</strong></label>
+        <textarea id="emergencyMessage" rows="6" autocomplete="off" spellcheck="false">I need emergency help.
+My location is [type an address, entrance, or landmark].
+What happened: [brief description].
+Callback number: [your number].</textarea>
+        <button class="btn btn--lime" id="copyEmergency" type="button">Copy emergency message</button>
+        <p id="copyEmergencyStatus" role="status"></p>
+      </div>
+      <p id="emergencyOfflineStatus" role="status">Preparing this page for offline use…</p>
+      <button class="btn btn--lime" id="activateEmergencyOffline" type="button" hidden>Enable offline access</button>
+    </section>
+  </main>
+</body>
+</html>
