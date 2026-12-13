@@ -1934,8 +1934,10 @@
           lng: Number(coords.longitude.toFixed(3)),
         };
         status.textContent = "Looking for hospitals and police stations…";
+        const controller = new AbortController();
+        const deadline = setTimeout(() => controller.abort(), NEARBY.deadlineMs);
         try {
-          const { list } = await fetchNearby(origin, AbortSignal.timeout(NEARBY.deadlineMs));
+          const { list } = await fetchNearby(origin, controller.signal);
           const places = list.filter((place) => place.type === "hospital" || place.type === "police");
           status.textContent = places.length
             ? "Results from OpenStreetMap. Distances are approximate and availability is unconfirmed."
@@ -1947,6 +1949,8 @@
           results.hidden = !places.length;
         } catch {
           status.textContent = "Nearby results couldn’t load. Try the Maps searches below.";
+        } finally {
+          clearTimeout(deadline);
         }
       } catch (error) {
         status.textContent = error?.code === 1
