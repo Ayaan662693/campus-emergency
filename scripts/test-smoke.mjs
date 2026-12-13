@@ -452,7 +452,7 @@ try {
       trigger.focus();
       trigger.click();
       return document.getElementById("sosflow").hidden === false &&
-        document.querySelectorAll("#sosflowGrid [data-cat]").length === 8 &&
+        document.querySelectorAll("#sosflowGrid [data-cat]").length === 9 &&
         document.querySelector("main").inert === true;
     })()`
   );
@@ -460,7 +460,7 @@ try {
     "choosing a category shows the call number, campus and landmark script, and back button",
     `(() => {
       document.querySelector('#sosflowGrid [data-cat="medical"]').click();
-      const script = document.querySelector(".sosflow__script").textContent;
+      const script = document.getElementById("sosflowMessage").value;
       const campus = document.querySelector("#campusCard h2").textContent;
       return script.includes(campus) && script.includes("Library east entrance") &&
         !!document.querySelector('#sosflowDetail a[href="tel:108"]') &&
@@ -472,7 +472,7 @@ try {
     "keyboard focus stays inside the dialog",
     `(() => {
       const dialog = document.getElementById("sosflow");
-      const items = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      const items = [...dialog.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
         .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden");
       items[items.length - 1].focus();
       dialog.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));

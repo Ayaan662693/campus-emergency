@@ -1930,7 +1930,7 @@
     let lastFocus = null;
 
     const focusables = () =>
-      [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
+      [...dialog.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
         (el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden"
       );
 
@@ -1940,7 +1940,10 @@
         <span>${esc(c.label)}</span>
         <span class="sosflow__chev" aria-hidden="true">›</span>
       </button>`
-    ).join("");
+    ).join("") + `
+      <button class="sosflow__cat-btn" type="button" data-cat="without-campus">
+        Continue without a campus
+      </button>`;
 
     const showList = (focusId) => {
       detail.hidden = true;
@@ -1952,22 +1955,22 @@
       }
     };
 
-    const showDetail = (cat) => {
+    const showDetail = (cat, withoutCampus = false) => {
       const noDup = cat.primary.num !== "112";
-      const campus = current();
-      const landmark = (state.landmark || "").trim();
+      const campus = withoutCampus ? null : current();
+      const landmark = withoutCampus ? "" : (state.landmark || "").trim();
       const locationPrompt = campus
         ? `My campus is ${campus.name}.`
-        : "My campus is [campus name].";
+        : "";
       const landmarkPrompt = landmark
         ? `My location reference is ${landmark}.`
-        : "I am at [building, entrance, or nearby landmark].";
+        : "Location unknown. [Type an address, entrance, or nearby landmark here.]";
       detail.innerHTML = `
         <button class="sosflow__back" type="button" id="sosflowBack">
           <span aria-hidden="true">←</span> Back
         </button>
         <div class="sosflow__icon" aria-hidden="true">${cat.icon}</div>
-        <h3 class="sosflow__cat" id="sosflowCat" tabindex="-1">${esc(cat.label)}</h3>
+        <h3 class="sosflow__cat" id="sosflowCat" tabindex="-1">${esc(withoutCampus ? "Emergency help without a campus" : cat.label)}</h3>
         <p class="sosflow__hint">${esc(cat.hint)}</p>
         <a class="sosflow__call" href="${tel(cat.primary.num)}" aria-label="${esc(cat.primary.label)}">
           <span class="sosflow__callnum" aria-hidden="true">${esc(cat.primary.num)}</span>
@@ -1975,9 +1978,12 @@
         </a>
         ${cat.id !== "cyber" ? `
           <div class="sosflow__script">
-            <strong>What do I say?</strong>
-            <p>I need help. ${esc(locationPrompt)} ${esc(landmarkPrompt)}
-              Here is what happened: [brief description]. My callback number is [your number].</p>
+            <label for="sosflowMessage"><strong>What do I say?</strong></label>
+            <textarea id="sosflowMessage" rows="4">${esc(
+              ["I need help.", locationPrompt, landmarkPrompt, "What happened: [brief description].", "Callback number: [your number]."].filter(Boolean).join(" ")
+            )}</textarea>
+            <button class="sosflow__back" id="sosflowCopy" type="button">Copy emergency message</button>
+            <p id="sosflowCopyStatus" role="status"></p>
           </div>
         ` : ""}
         ${
@@ -2003,7 +2009,25 @@
       const heading = $("#sosflowCat");
       if (heading) heading.focus({ preventScroll: true });
       const back = $("#sosflowBack");
-      if (back) back.addEventListener("click", () => showList(cat.id));
+      if (back) back.addEventListener("click", () => showList(withoutCampus ? "without-campus" : cat.id));
+      const message = $("#sosflowMessage");
+      const copy = $("#sosflowCopy");
+      if (copy) copy.addEventListener("click", async () => {
+        const status = $("#sosflowCopyStatus");
+        const text = message.value.trim();
+        if (!text) {
+          status.textContent = "Type a message to copy.";
+          message.focus();
+          return;
+        }
+        if (await copyText(text)) {
+          status.textContent = "Emergency message copied.";
+        } else {
+          message.focus();
+          message.select();
+          status.textContent = "Message selected. Use your device’s Copy command.";
+        }
+      });
     };
 
     // Everything behind the sheet is inert, so neither Tab nor a screen reader's
@@ -2042,6 +2066,10 @@
     grid.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
+      if (btn.dataset.cat === "without-campus") {
+        showDetail(HELP_CATEGORIES[0], true);
+        return;
+      }
       const cat = HELP_CATEGORIES.find((c) => c.id === btn.dataset.cat);
       if (cat) showDetail(cat);
     });
