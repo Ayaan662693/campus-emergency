@@ -6,7 +6,7 @@
 <!-- Content-Security-Policy: scripts and styles are first-party or the SRI-pinned
      Leaflet build. Google Fonts serves its CSS per browser, so it cannot carry a
      stable SRI hash; the policy restricts it to the two font hosts instead. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src https://fonts.gstatic.com; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://nominatim.openstreetmap.org https://api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://va.vercel-scripts.com; style-src 'self' https://unpkg.com https://fonts.googleapis.com; img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; font-src https://fonts.gstatic.com; connect-src 'self' https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://nominatim.openstreetmap.org https://api.open-meteo.com https://vitals.vercel-insights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'" />
 <title>Campus SOS — Emergency help for every Indian campus</title>
 <meta name="description" content="Pick your university or college, see it live on an accurate map, and reach every campus and national helpline in one tap." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <link rel="stylesheet" href="styles.css" />
 <script src="lib/a11y.js"></script>
+<script type="module" src="lib/speed-insights.js"></script>
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="theme-color" content="#0b0910" />
 <link rel="apple-touch-icon" href="icons/icon-192.png" />
