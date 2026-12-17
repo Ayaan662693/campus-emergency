@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0b0910" />
 <!-- The page styles itself inline; its only script is the cached first-party file. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://va.vercel-scripts.com; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https://vitals.vercel-insights.com; base-uri 'none'; form-action 'none'" />
 <title>Offline — Campus SOS</title>
 <style>
   :root { --ink:#0b0910; --cream:#f7f2e7; --lime:#d8ff3e; --pink:#ff4d8d; --cyan:#7ce7ff; --muted:rgba(247,242,231,.66); }
@@ -36,6 +36,7 @@
   }
   .fine { font-size:12.5px; color:var(--muted); margin:0; }
 </style>
+<script type="module" src="lib/speed-insights.js"></script>
 </head>
 <body>
 <main>

@@ -6,5 +6,8 @@
 data/.geocode-cache.json
 data/.universities-cache.json
 
+# Dependencies
+node_modules/
+
 # OS cruft
 .DS_Store
